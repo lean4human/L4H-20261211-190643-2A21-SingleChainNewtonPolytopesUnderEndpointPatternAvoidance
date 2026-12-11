@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $n$ and every comparable pair $u\\le w$ in the strong Bruhat order on $S_n$,",
+      "id": "permutation-interval",
+      "lean_fragment": "  ∀ (n : Nat) (u w : List Nat),\n    u.Perm (List.range' 1 n) →\n    w.Perm (List.range' 1 n) →\n    (∃ steps : List (Nat × Nat), isChain u w steps) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the strong Bruhat order on $S_n$, a cover swaps entries in positions $a<b$ of a permutation $v$ when $v(a)<v(b)$ and there is no position strictly between $a$ and $b$ whose value lies strictly between $v(a)$ and $v(b)$.",
+      "id": "strong-bruhat-covers",
+      "lean_fragment": "  let entry := fun (v : List Nat) (i : Nat) => v.getD i 0\n  let swap := fun (v : List Nat) (p : Nat × Nat) =>\n    (v.set p.1 (entry v p.2)).set p.2 (entry v p.1)\n  let isCover := fun (v : List Nat) (p : Nat × Nat) =>\n    p.1 < p.2 ∧ p.2 < v.length ∧ entry v p.1 < entry v p.2 ∧\n      ∀ k : Nat, p.1 < k → k < p.2 →\n        ¬ (entry v p.1 < entry v k ∧ entry v k < entry v p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A saturated chain consists of successive covers from $u$ to $w$.",
+      "id": "saturated-chains",
+      "lean_fragment": "  let isChain := fun (u w : List Nat) (steps : List (Nat × Nat)) =>\n    steps.foldl swap u = w ∧\n      ∀ k : Nat, k < steps.length →\n        isCover ((steps.take k).foldl swap u) (steps.getD k (0, 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "suppose that $u$ avoids the pattern $1324$ and $w$ avoids the pattern $4231$.",
+      "id": "endpoint-pattern-avoidance",
+      "lean_fragment": "  let avoids1324 := fun (v : List Nat) =>\n    ¬ ∃ a b c d : Nat, a < b ∧ b < c ∧ c < d ∧ d < v.length ∧\n      entry v a < entry v c ∧ entry v c < entry v b ∧ entry v b < entry v d\n  let avoids4231 := fun (v : List Nat) =>\n    ¬ ∃ a b c d : Nat, a < b ∧ b < c ∧ c < d ∧ d < v.length ∧\n      entry v d < entry v b ∧ entry v b < entry v c ∧ entry v c < entry v a\n  let windowCount := fun (steps : List (Nat × Nat)) (i j : Nat) =>\n    (steps.filter fun p => decide (i ≤ p.1 ∧ p.2 ≤ j)).length\n  ∀ (n : Nat) (u w : List Nat),\n    u.Perm (List.range' 1 n) →\n    w.Perm (List.range' 1 n) →\n    (∃ steps : List (Nat × Nat), isChain u w steps) →\n    avoids1324 u →\n    avoids4231 w →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The label of a cover at positions $a<b$ is $x_a+x_{a+1}+\\cdots+x_{b-1}$. The weight $m_C$ of a saturated chain $C$ is the product of its labels. With $k=\\ell(w)-\\ell(u)$, where $\\ell$ is the inversion count, define\n$$\nD_u^w=\\frac{1}{k!}\\sum_C m_C,\n$$\nwhere the sum ranges over all saturated chains from $u$ to $w$. The support of a polynomial is the set of exponent vectors of its monomials with nonzero coefficient.",
+      "id": "chain-products-and-support",
+      "lean_fragment": "  let windowCount := fun (steps : List (Nat × Nat)) (i j : Nat) =>\n    (steps.filter fun p => decide (i ≤ p.1 ∧ p.2 ≤ j)).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the Postnikov–Stanley polynomial $D_u^w$ has a single-chain Newton polytope. In other words, show that there exists a saturated chain $C$ from $u$ to $w$ such that $\\operatorname{supp}(m_C)=\\operatorname{supp}(D_u^w)$.",
+      "id": "common-dominant-chain",
+      "lean_fragment": "    ∃ steps : List (Nat × Nat), isChain u w steps ∧\n      ∀ other : List (Nat × Nat), isChain u w other →\n        ∀ i j : Nat, i < j → j < n → windowCount steps i j ≤ windowCount other i j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac9e38137e93acee2290aee9ecc3f809c5c50c2d",
+  "reading": {
+    "en": {
+      "contribution": "The formal target represents saturated chains by lists of Bruhat cover swaps and expresses the single-chain property using Shah's equivalent criterion of simultaneous minimum window counts.",
+      "credit": "Kian C. Shah proposed the simultaneous endpoint conditions in Conjecture Three dot Four and restated the request in Open Problem Two. An, Tung, and Zhang introduced the single-chain property and earlier conjectured separate characterizations for the two endpoints.",
+      "motivation": "Shah asks whether avoiding the pattern one three two four at the lower endpoint and the pattern four two three one at the upper endpoint guarantees that one saturated Bruhat chain produces every monomial of the Postnikov–Stanley polynomial. He reports checking all eligible pairs through permutation size eleven.",
+      "statement": "For every $n$ and every comparable pair $u\\le w$ in the strong Bruhat order on $S_n$, suppose that $u$ avoids the pattern $1324$ and $w$ avoids the pattern $4231$. Prove that the Postnikov–Stanley polynomial $D_u^w$ has a single-chain Newton polytope. In other words, show that there exists a saturated chain $C$ from $u$ to $w$ such that $\\operatorname{supp}(m_C)=\\operatorname{supp}(D_u^w)$.",
+      "title": "Single-chain Newton polytopes under endpoint pattern avoidance"
+    },
+    "zh": {
+      "contribution": "形式化目标用 Bruhat 覆盖步的交换序列表示饱和链，并采用 Shah 证明的窗口计数等价判据，要求同一条链在每个窗口上同时达到最小值。",
+      "credit": "Kian C. Shah 在猜想三点四中提出同时约束两个端点，并在开放问题二中再次提出这一命题。An、Tung 和 Zhang 引入单链性质，并在早期工作中分别猜想两个端点的刻画。",
+      "motivation": "Shah 问的是，下端点回避模式一三二四、上端点回避模式四二三一时，是否总能找到一条 Bruhat 饱和链，产生 Postnikov–Stanley 多项式的全部单项式。他报告已核验置换大小至十一的所有符合条件的端点对。",
+      "statement": "对任意 $n$ 和 $S_n$ 的强 Bruhat 序中任意可比对 $u\\le w$，设下端点 $u$ 回避模式 $1324$，且上端点 $w$ 回避模式 $4231$。证明 Postnikov–Stanley 多项式 $D_u^w$ 具有单链牛顿多面体性质，即存在一条从 $u$ 到 $w$ 的饱和链 $C$，使得 $\\operatorname{supp}(m_C)=\\operatorname{supp}(D_u^w)$。",
+      "title": "端点模式回避下的单链牛顿多面体"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190643-2A21-SingleChainNewtonPolytopesUnderEndpointPatternAvoidance",
+  "review_scope": {
+    "boundary_cases": "The empty and singleton permutations have no nonempty variable windows. Equal endpoints have the empty saturated chain with weight one. Adjacent swaps give one-variable labels, and the last variable is included by the largest valid right window bound.",
+    "correspondence": {
+      "conclusion": "There must be a saturated chain whose monomial support is the support of the Postnikov–Stanley polynomial of the given interval.",
+      "correspondence": "By Lemma One dot Two, part two, the support equality holds precisely when one chain has the least count of contained labels for every window against every saturated chain.",
+      "definitions": "Definitions One dot One through One dot Three define covers, chains, weights, and the single-chain property. Definitions One dot Five and One dot Six give the patterns and windows used by the formal target.",
+      "hypotheses": "The one-line lists must each be a permutation of the same size. A chain must connect them upwards. The lower permutation must avoid one three two four and the upper permutation must avoid four two three one.",
+      "reviewer": "site-review-8KeE2qM6ZCD-olkpg4VY4qswxs-xt7Ey_rfuJvN7Mg8",
+      "scope": "The target covers every size and every eligible pair in Shah's conjecture. The eight-pattern characterization, the alternative condition on the upper endpoint, and the question about slides are separately posed.",
+      "source_statement": "Conjecture Three dot Four on printed page seven states the simultaneous avoidance implication for comparable Bruhat endpoints. Open Problem Two on printed page twelve explicitly asks for a proof of that same conjecture."
+    },
+    "dependencies": "The mathematical equivalence uses the positive coefficients and reciprocal factorial in the chain sum and the window criterion proved by Shah. The frozen Lean target imports Mathlib and states the resulting existence problem.",
+    "domains": "Natural numbers index positions from zero. The lists contain every value from one through the specified size exactly once, and ordered pairs of valid positions represent swaps.",
+    "nonvacuity": "An identity permutation and the upper permutation obtained by swapping its last two entries at size four give a comparable pair satisfying both avoidance assumptions and having a one-step chain.",
+    "preparer": "site-publication-ac9e38137e93acee2290aee9ecc3f809c5c50c2d",
+    "reviewer": "site-review-8KeE2qM6ZCD-olkpg4VY4qswxs-xt7Ey_rfuJvN7Mg8",
+    "source_sha256": "1d64d67aa4cc7284332ade604a3e68978b49f10c03a896db603ad993c1dd77f2",
+    "target_digest": "fb28e59b92ce309c0bd3a837f0fd90f260cce4c84ec41b81a701a6c664a07b93"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kian C. Shah"
+    ],
+    "locator": "Conjecture Three dot Four, printed page seven. Section Five, Open Problems and Perspectives, the request to prove Conjecture Three dot Four in Open Problem Two, printed page twelve.",
+    "path": "README.md",
+    "prior_credit": "Kian C. Shah proposed the simultaneous avoidance condition. An, Tung, and Zhang introduced the single-chain property and conjectured separate characterizations for the two endpoints in Newton polytopes of dual Schubert polynomials.",
+    "revision": "ac9e38137e93acee2290aee9ecc3f809c5c50c2d",
+    "sha256": "1d64d67aa4cc7284332ade604a3e68978b49f10c03a896db603ad993c1dd77f2"
+  },
+  "source_digest": "1d64d67aa4cc7284332ade604a3e68978b49f10c03a896db603ad993c1dd77f2",
+  "sources": {
+    "README.md": {
+      "sha256": "1d64d67aa4cc7284332ade604a3e68978b49f10c03a896db603ad993c1dd77f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let entry := fun (v : List Nat) (i : Nat) => v.getD i 0\n  let swap := fun (v : List Nat) (p : Nat × Nat) =>\n    (v.set p.1 (entry v p.2)).set p.2 (entry v p.1)\n  let isCover := fun (v : List Nat) (p : Nat × Nat) =>\n    p.1 < p.2 ∧ p.2 < v.length ∧ entry v p.1 < entry v p.2 ∧\n      ∀ k : Nat, p.1 < k → k < p.2 →\n        ¬ (entry v p.1 < entry v k ∧ entry v k < entry v p.2)\n  let isChain := fun (u w : List Nat) (steps : List (Nat × Nat)) =>\n    steps.foldl swap u = w ∧\n      ∀ k : Nat, k < steps.length →\n        isCover ((steps.take k).foldl swap u) (steps.getD k (0, 0))\n  let avoids1324 := fun (v : List Nat) =>\n    ¬ ∃ a b c d : Nat, a < b ∧ b < c ∧ c < d ∧ d < v.length ∧\n      entry v a < entry v c ∧ entry v c < entry v b ∧ entry v b < entry v d\n  let avoids4231 := fun (v : List Nat) =>\n    ¬ ∃ a b c d : Nat, a < b ∧ b < c ∧ c < d ∧ d < v.length ∧\n      entry v d < entry v b ∧ entry v b < entry v c ∧ entry v c < entry v a\n  let windowCount := fun (steps : List (Nat × Nat)) (i j : Nat) =>\n    (steps.filter fun p => decide (i ≤ p.1 ∧ p.2 ≤ j)).length\n  ∀ (n : Nat) (u w : List Nat),\n    u.Perm (List.range' 1 n) →\n    w.Perm (List.range' 1 n) →\n    (∃ steps : List (Nat × Nat), isChain u w steps) →\n    avoids1324 u →\n    avoids4231 w →\n    ∃ steps : List (Nat × Nat), isChain u w steps ∧\n      ∀ other : List (Nat × Nat), isChain u w other →\n        ∀ i j : Nat, i < j → j < n → windowCount steps i j ≤ windowCount other i j\n",
+    "state": "preparing",
+    "target_digest": "fb28e59b92ce309c0bd3a837f0fd90f260cce4c84ec41b81a701a6c664a07b93"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal endpoints are comparable by the empty chain. The empty permutation extends the positive sizes by a true case.",
+      "clause": "permutation-interval",
+      "conclusion": "Every comparable pair satisfying the subsequent avoidance conditions is subject to the dominant chain obligation.",
+      "definitions": "Permuting the list of integers from one through the given size is the one-line representation of a permutation.",
+      "dependencies": "Shah's one-line convention and Definition One dot One identify the domain and strong Bruhat order.",
+      "hypotheses": "An existential saturated chain appears as a premise and expresses comparability in the upward strong Bruhat order.",
+      "nonvacuity": "The increasing permutation of any size gives a comparable avoiding pair when chosen as both endpoints.",
+      "quantifiers": "The outer quantifiers range over every natural size and two lists. Each endpoint is constrained separately.",
+      "scope_and_credit": "This is the domain of Shah's Conjecture Three dot Four for all permutation sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacent positions give an empty intervening range. The zero fallback value cannot reach any tested comparison.",
+      "clause": "strong-bruhat-covers",
+      "conclusion": "A permitted swap is exactly an upward strong Bruhat cover in the paper's one-line convention.",
+      "definitions": "Each swap writes the original entry from the other position. The cover predicate demands two increasing values.",
+      "dependencies": "Definition One dot One gives the value and position inequalities. Shifting positions by one preserves both.",
+      "hypotheses": "The second index is strictly less than the list length, which also bounds the first and all intervening positions.",
+      "nonvacuity": "The first two positions of the increasing two-element list satisfy the cover condition.",
+      "quantifiers": "The two swapped positions are bounded and ordered. The exclusion is checked for every strictly intervening position.",
+      "scope_and_credit": "The cover definition comes from Shah's preliminaries and is used unchanged for every interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty step list is permitted exactly for equal endpoints. Each nonempty chain strictly increases inversion count.",
+      "clause": "saturated-chains",
+      "conclusion": "Every accepted list gives a saturated chain, and the swaps from any saturated chain give an accepted list.",
+      "definitions": "The prefix fold applies the earlier swaps in order. The full fold determines the last permutation of the chain.",
+      "dependencies": "Shah's Definition One dot One identifies saturation with successive covers, each increasing inversion count by one.",
+      "hypotheses": "The input is the lower endpoint and a list of swaps. The final state must equal the given upper endpoint.",
+      "nonvacuity": "A one-cover interval has a chain with one swap. Each valid swap preserves the entries of the starting permutation.",
+      "quantifiers": "Every step index strictly below the step list length must meet the cover condition at the state reached by its prefix.",
+      "scope_and_credit": "The same chain predicate governs comparability, the required witness, and its competitors in Shah's conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sizes below four the index bounds exclude any occurrence. Four selected positions need only be increasing.",
+      "clause": "endpoint-pattern-avoidance",
+      "conclusion": "Exactly the two avoidance conditions stated in Conjecture Three dot Four restrict the dominant chain obligation.",
+      "definitions": "The lower endpoint comparisons give first, third, second, fourth in order of increasing value. The upper endpoint comparisons give fourth, second, third, first.",
+      "dependencies": "Definition One dot Five uses relative order of selected entries, and Conjecture Three dot Four specifies the two patterns.",
+      "hypotheses": "The first avoidance premise is imposed on the lower endpoint and the second on the upper endpoint. Both are required.",
+      "nonvacuity": "Increasing permutations avoid both patterns. At size four the pattern permutations themselves exhibit the forbidden occurrences.",
+      "quantifiers": "Both predicates exclude the existence of four strictly increasing valid positions, with their own value comparisons.",
+      "scope_and_credit": "Shah proposed simultaneous endpoint avoidance. The fallback question on two upper-endpoint patterns has a different premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An adjacent swap has a singleton label. An empty chain has weight the constant one and contributes zero to every window count.",
+      "clause": "chain-products-and-support",
+      "conclusion": "The polynomial support is the union of chain supports. The window counts record the constraints on those supports supplied by the paper's window lemma.",
+      "definitions": "A label runs from its first position through the variable before its second position. The window count includes the step exactly when both its label bounds fit.",
+      "dependencies": "Definition One dot Two, Notation Two, Definition One dot Six, and Lemma One dot Two justify the use of window counts.",
+      "hypotheses": "Each label has positive coefficients and each saturated chain in the interval has the same inversion length. Normalization is a positive reciprocal factorial.",
+      "nonvacuity": "Every comparable pair has a saturated chain, and the weight of each such chain has at least one nonzero monomial.",
+      "quantifiers": "Each consecutive window is tested over the full list of swaps of the specified saturated chain.",
+      "scope_and_credit": "The weight and support are Shah's stated definitions and serve the registered conjecture through his window criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton window and the full variable set are included when available. At sizes zero and one the window comparisons are empty and the empty chain suffices.",
+      "clause": "common-dominant-chain",
+      "conclusion": "The witness count is at most each competitor count on every window. Lemma One dot Two identifies this simultaneous least vector with equality of the full supports.",
+      "definitions": "For positions starting at zero, the window from the first bound inclusive to the second bound exclusive corresponds to paper variables indexed from the first bound plus one through the second bound.",
+      "dependencies": "Shah's Definition One dot Three and Lemma One dot Two, part two, give the equivalence in both directions.",
+      "hypotheses": "The comparison ranges over every valid competitor between the same endpoints. The window bounds encode every nonempty consecutive variable window.",
+      "nonvacuity": "For the identity and the permutation obtained by swapping its last two entries at size four, the single covering step satisfies all comparisons.",
+      "quantifiers": "One existential saturated chain is chosen before universally quantifying over the other saturated chains and every window.",
+      "scope_and_credit": "The obligation is Shah's Conjecture Three dot Four, restated in Open Problem Two. The checks reported through size eleven are finite.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c900a3c2ad682bc5151ab245c37c52cd7c7a08947dd0150e7bb4b63b35a65cd",
+  "repository": "lean4human/L4H-20261211-190643-2A21-SingleChainNewtonPolytopesUnderEndpointPatternAvoidance",
+  "reviewer_operation": "site-review-8KeE2qM6ZCD-olkpg4VY4qswxs-xt7Ey_rfuJvN7Mg8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source statement, definitions, and conclusion were checked against Shah's arXiv version one. The frozen proposition ranges over one-line permutations of every size, with strong Bruhat comparability and avoidance of the specified pattern at each endpoint. Its chain relation encodes exactly the successive upward covers. Each nonempty paper window has exactly one pair of zero-based Lean bounds, and label containment is checked in the same direction in both representations. The support of the normalized chain sum is the union of the supports of all chain weights by positivity. The simultaneous minimum window counts required of a single witness are equivalent to attaining that union by Lemma One dot Two, part two. The extra size-zero convention is settled by the empty chain. The same conjecture is expressly posed again in Open Problem Two. The source's finite verification and the fixed refutation of Open Problem Three leave this target open.",
+  "source_digest": "1d64d67aa4cc7284332ade604a3e68978b49f10c03a896db603ad993c1dd77f2",
+  "target_id": "proposition"
+}
