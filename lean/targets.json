@@ -24,6 +24,30 @@
           "value": "该猜想询问两个端点的模式回避条件能否保证一条饱和链产生 Postnikov–Stanley 多项式的全部单项式。Shah 报告已核验到置换大小为十一的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty and singleton permutations have no nonempty variable windows. Equal endpoints have the empty saturated chain with weight one. Adjacent swaps give one-variable labels, and the last variable is included by the largest valid right window bound.",
+        "correspondence": {
+          "conclusion": "There must be a saturated chain whose monomial support is the support of the Postnikov–Stanley polynomial of the given interval.",
+          "correspondence": "By Lemma One dot Two, part two, the support equality holds precisely when one chain has the least count of contained labels for every window against every saturated chain.",
+          "definitions": "Definitions One dot One through One dot Three define covers, chains, weights, and the single-chain property. Definitions One dot Five and One dot Six give the patterns and windows used by the formal target.",
+          "hypotheses": "The one-line lists must each be a permutation of the same size. A chain must connect them upwards. The lower permutation must avoid one three two four and the upper permutation must avoid four two three one.",
+          "reviewer": "site-review-8KeE2qM6ZCD-olkpg4VY4qswxs-xt7Ey_rfuJvN7Mg8",
+          "scope": "The target covers every size and every eligible pair in Shah's conjecture. The eight-pattern characterization, the alternative condition on the upper endpoint, and the question about slides are separately posed.",
+          "source_statement": "Conjecture Three dot Four on printed page seven states the simultaneous avoidance implication for comparable Bruhat endpoints. Open Problem Two on printed page twelve explicitly asks for a proof of that same conjecture."
+        },
+        "dependencies": "The mathematical equivalence uses the positive coefficients and reciprocal factorial in the chain sum and the window criterion proved by Shah. The frozen Lean target imports Mathlib and states the resulting existence problem.",
+        "domains": "Natural numbers index positions from zero. The lists contain every value from one through the specified size exactly once, and ordered pairs of valid positions represent swaps.",
+        "evidence": {
+          "audit_sha256": "7f6e671a0700865f2d1bc9c8db10a8577a4d2cb0ec96cebce19dfcf0a167c6c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c900a3c2ad682bc5151ab245c37c52cd7c7a08947dd0150e7bb4b63b35a65cd"
+        },
+        "nonvacuity": "An identity permutation and the upper permutation obtained by swapping its last two entries at size four give a comparable pair satisfying both avoidance assumptions and having a one-step chain.",
+        "preparer": "site-publication-ac9e38137e93acee2290aee9ecc3f809c5c50c2d",
+        "reviewer": "site-review-8KeE2qM6ZCD-olkpg4VY4qswxs-xt7Ey_rfuJvN7Mg8",
+        "source_sha256": "1d64d67aa4cc7284332ade604a3e68978b49f10c03a896db603ad993c1dd77f2",
+        "target_digest": "fb28e59b92ce309c0bd3a837f0fd90f260cce4c84ec41b81a701a6c664a07b93"
+      },
       "source": {
         "authors": [
           "Kian C. Shah"
@@ -34,7 +58,7 @@
         "revision": "ac9e38137e93acee2290aee9ecc3f809c5c50c2d",
         "sha256": "1d64d67aa4cc7284332ade604a3e68978b49f10c03a896db603ad993c1dd77f2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb28e59b92ce309c0bd3a837f0fd90f260cce4c84ec41b81a701a6c664a07b93"
     }
   }
